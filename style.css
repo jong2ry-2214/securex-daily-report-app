@@ -1,0 +1,297 @@
+:root {
+  --bg: #071018;
+  --panel: #0d1a24;
+  --panel-strong: #122332;
+  --line: #203647;
+  --text: #e7f0f7;
+  --muted: #8fa3b5;
+  --accent: #27d3a2;
+  --accent-strong: #33b8ff;
+  --danger: #ff6b6b;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  background:
+    linear-gradient(135deg, rgba(39, 211, 162, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(51, 184, 255, 0.14), transparent 28%),
+    var(--bg);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(1280px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.app-header,
+.workspace,
+.output-header,
+.button-row {
+  display: flex;
+  gap: 16px;
+}
+
+.app-header {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+h2 {
+  font-size: 22px;
+}
+
+.status-pill {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  color: #bff8e8;
+  border: 1px solid rgba(39, 211, 162, 0.45);
+  border-radius: 999px;
+  background: rgba(39, 211, 162, 0.08);
+}
+
+.workspace {
+  align-items: stretch;
+}
+
+.input-panel,
+.output-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(13, 26, 36, 0.92);
+  box-shadow: var(--shadow);
+}
+
+.input-panel {
+  flex: 0 0 46%;
+  padding: 20px;
+}
+
+.output-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.input-panel > .field-group:nth-of-type(3) {
+  margin-bottom: 20px;
+}
+
+.api-key-panel {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid rgba(39, 211, 162, 0.28);
+  border-radius: 8px;
+  background: rgba(18, 35, 50, 0.62);
+}
+
+.api-key-header {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.api-key-header h2 {
+  font-size: 18px;
+}
+
+.api-key-status {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  color: #ffd0d0;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid rgba(255, 107, 107, 0.44);
+  border-radius: 999px;
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.api-key-status.is-active {
+  color: #bff8e8;
+  border-color: rgba(39, 211, 162, 0.48);
+  background: rgba(39, 211, 162, 0.1);
+}
+
+.security-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #c8d6e1;
+  font-weight: 700;
+}
+
+input,
+textarea,
+pre {
+  width: 100%;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #08131d;
+}
+
+input,
+textarea {
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+input {
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+textarea {
+  min-height: 220px;
+  padding: 12px;
+  resize: vertical;
+  font-family: "SFMono-Regular", Consolas, "Noto Sans KR", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#messengerInput {
+  min-height: 300px;
+}
+
+#jiraInput {
+  min-height: 210px;
+  white-space: pre;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(39, 211, 162, 0.16);
+}
+
+.button-row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.button-row.compact {
+  justify-content: flex-end;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--text);
+  font-weight: 800;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.primary-button {
+  color: #061018;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+.secondary-button {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+}
+
+.danger-button {
+  background: rgba(255, 107, 107, 0.12);
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  color: #ffd0d0;
+}
+
+.output-header {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+pre {
+  min-height: 640px;
+  max-height: 760px;
+  margin: 0;
+  padding: 18px;
+  overflow: auto;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    width: min(100% - 24px, 760px);
+    padding: 20px 0;
+  }
+
+  .app-header,
+  .workspace,
+  .output-header,
+  .api-key-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .input-panel {
+    flex-basis: auto;
+  }
+
+  pre {
+    min-height: 420px;
+  }
+}
